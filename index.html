@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter to @GongYooSSU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f7f5f0;
+            font-family: 'Sarabun', sans-serif;
+            color: #2c2c2c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+
+        /* คอนเทนเนอร์หลักของจดหมาย */
+        .letter-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            min-height: 850px;
+            position: relative;
+            padding: 60px 45px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ลายเส้นมุมขอบสีแดงหรูหราสไตล์เดียวกับรูปตัวอย่าง */
+        .corner-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            stroke: #d32f2f;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .top-left {
+            top: 20px;
+            left: 20px;
+            border-top: 2px solid #d32f2f;
+            border-left: 2px solid #d32f2f;
+        }
+
+        .top-right {
+            top: 20px;
+            right: 20px;
+            border-top: 2px solid #d32f2f;
+            border-right: 2px solid #d32f2f;
+        }
+
+        .bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-bottom: 2px solid #d32f2f;
+            border-left: 2px solid #d32f2f;
+        }
+
+        .bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-bottom: 2px solid #d32f2f;
+            border-right: 2px solid #d32f2f;
+        }
+
+        /* ลายช่อดอกไม้/กนกแบบ SVG โค้งมนฝังในตัวโค้ดเพื่อความคมชัด */
+        .to-svg {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            fill: #d32f2f;
+        }
+        .tsl { top: 15px; left: 15px; }
+        .tsr { top: 15px; right: 15px; transform: scaleX(-1); }
+        .bsl { bottom: 15px; left: 15px; transform: scaleY(-1); }
+        .bsr { bottom: 15px; right: 15px; transform: scale(-1); }
+
+        /* ส่วนหัวจดหมาย */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 10px;
+        }
+
+        .official-text {
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: #555;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-family: 'Sarabun', sans-serif;
+            font-weight: 700;
+            color: #d32f2f;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .date-line {
+            font-size: 16px;
+            color: #333;
+            text-align: right;
+            margin-bottom: 25px;
+            padding-right: 10px;
+        }
+
+        /* ส่วนเนื้อหาจดหมายและการจัดย่อหน้า */
+        .salutation {
+            font-size: 16.5px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        .content {
+            font-size: 15.5px;
+            line-height: 1.8;
+            color: #2b2b2b;
+            text-align: justify;
+            text-justify: inter-word;
+            flex-grow: 1;
+        }
+
+        .paragraph {
+            text-indent: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* ส่วนลงชื่อท้ายจดหมาย */
+        .footer {
+            margin-top: 40px;
+            text-align: right;
+            padding-right: 20px;
+            padding-bottom: 15px;
+        }
+
+        .complimentary-close {
+            font-size: 15.5px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .signature {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+            padding-right: 20px;
+        }
+
+        /* Responsive Design ปรับหน้าตาให้สวยงามสมบูรณ์เมื่อดูผ่านจอโทรศัพท์มือถือ */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px 5px;
+                background-color: #ffffff;
+            }
+
+            .letter-card {
+                padding: 45px 20px;
+                box-shadow: none;
+                min-height: auto;
+            }
+
+            .main-title {
+                font-size: 32px;
+            }
+
+            .corner-decoration {
+                width: 50px;
+                height: 50px;
+            }
+
+            .to-svg {
+                width: 45px;
+                height: 45px;
+            }
+            .tsl { top: 8px; left: 8px; }
+            .tsr { top: 8px; right: 8px; transform: scaleX(-1); }
+            .bsl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+            .bsr { bottom: 8px; right: 8px; transform: scale(-1); }
+
+            .top-left { top: 12px; left: 12px; }
+            .top-right { top: 12px; right: 12px; }
+            .bottom-left { bottom: 12px; left: 12px; }
+            .bottom-right { bottom: 12px; right: 12px; }
+
+            .paragraph {
+                text-indent: 30px;
+                font-size: 14.5px;
+                line-height: 1.7;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="letter-card">
+        <svg class="to-svg tsl" viewBox="0 0 100 100"><path d="M10,10 Q30,10 30,30 Q30,50 10,50 Q20,30 10,10 Z" /><path d="M10,10 Q10,40 40,40 Q60,40 40,20 Q30,30 10,10 Z" /><circle cx="12" cy="65" r="3"/><circle cx="65" cy="12" r="3"/></svg>
+        <svg class="to-svg tsr" viewBox="0 0 100 100"><path d="M10,10 Q30,10 30,30 Q30,50 10,50 Q20,30 10,10 Z" /><path d="M10,10 Q10,40 40,40 Q60,40 40,20 Q30,30 10,10 Z" /><circle cx="12" cy="65" r="3"/><circle cx="65" cy="12" r="3"/></svg>
+        <svg class="to-svg bsl" viewBox="0 0 100 100"><path d="M10,10 Q30,10 30,30 Q30,50 10,50 Q20,30 10,10 Z" /><path d="M10,10 Q10,40 40,40 Q60,40 40,20 Q30,30 10,10 Z" /><circle cx="12" cy="65" r="3"/><circle cx="65" cy="12" r="3"/></svg>
+        <svg class="to-svg bsr" viewBox="0 0 100 100"><path d="M10,10 Q30,10 30,30 Q30,50 10,50 Q20,30 10,10 Z" /><path d="M10,10 Q10,40 40,40 Q60,40 40,20 Q30,30 10,10 Z" /><circle cx="12" cy="65" r="3"/><circle cx="65" cy="12" r="3"/></svg>
+
+        <div class="corner-decoration top-left"></div>
+        <div class="corner-decoration top-right"></div>
+        <div class="corner-decoration bottom-left"></div>
+        <div class="corner-decoration bottom-right"></div>
+
+        <div class="header">
+            <div class="official-text">Official Letter</div>
+            <div class="main-title">@GongYooSSU</div>
+        </div>
+
+        <div class="date-line">July 13, 2026</div>
+
+        <div class="content">
+            <div class="salutation">ถึง แด่กงยู ชเวผู้ที่เต็มไปด้วยความพูนสุขของไนซ์</div>
+            
+            <div class="paragraph">
+                สวัสดีค่ะ คุณกงคงสงสัยใช่ไหมคะ ว่าไนซ์ทำไมถึงได้ฝากเขียนจดหมายนี้ขึ้นมา และฝากส่งไปยังคุณ ไนซ์อยากให้คุณกงสละเวลาสักนิดอ่านนะคะ รับรองน่ารัก
+            </div>
+            
+            <div class="paragraph">
+                เรารู้จักกันได้สักพักแล้ว..นับตั้งแต่ที่ห้องสมุดในวันนั้น จวบจนถึงวันนี้ ทุกอย่างก็ผ่านมาไวจนน่าใจหายเลยค่ะ รู้สึกเหมือนเวลาผ่านไปแค่พริบตาเดียวที่ไนซ์ได้มีกงยูอยู่ข้างกาย ได้ทำอาหารให้ ได้มีความสุขกับการไปเที่ยวด้วยกัน กิจกรรมต่าง ๆ ที่เราร่วมกัน ไนซ์จำมันได้หมดเลยนะคะ กงอยากลองทำผัดหอยลายอันนี้ก็จำได้ กงชอบดาราศาสตร์ หนังสือสืบสวนที่สนใจ เรื่องแรกที่อ่านก็ฆาตกรรมในหอคอยกระจกรวมถึงชื่อน้องแมวน้องหมาของคุณกงด้วย ความชอบ รสนิยม ไนซ์ก็จำมันได้
+            </div>
+            
+            <div class="paragraph">
+                ตอนไปงานบั้งไฟ ก็ฮาดี ตอนไปดูดาวก็เขินดี ตอนไปงาน Red wedding อันนี้เหมือนฝันเลยครับคุณผู้ชม เขิน ดีนะไฟแดง ไม่งั้นก็คงเห็นหน้าไนซ์แบบตำลึงสุก
+            </div>
+            
+            <div class="paragraph">
+                เก่งเนอะ จากที่รู้สึกว่าตัวเองเก่งอยู่แล้ว แต่พอเป็นเรื่องเกี่ยวกับความรู้สึกในเชิงสัมพันธ์ที่ดีด้านความรัก ไนซ์เหมือนจะเก่งขึ้นเลย
+            </div>
+            
+            <div class="paragraph">
+                ทุกอย่างที่เข้ามา คุณกงอาจจะคิดว่ามันคล้ายกับการ Booming love แต่สำหรับไนซ์ ไนซ์จริงจังนะคะ ไม่เคยรู้สึกว่าการจีบคุณกงมันเหนื่อยเลย เพราะไนซ์เป็นตัวของตัวเองมาก ไม่ได้ฝืน ยังรักตัวเองดี รวมถึงชอบคุณกงด้วย
+            </div>
+            
+            <div class="paragraph">
+                จริง ๆ จะบอกว่าที่ผ่านมาแม้จะไม่ได้ฝืน แต่ก็มีความกลัวอยู่บ้าง กลัวว่าตัวเองจะเสล่อ เสนอหน้ามากเกินไป กงจะอึดอัดหรือเปล่า จะไม่ชอบไหม ที่ผ่านมาทำดีแล้วหรือเปล่า เป็นตัวของตัวเองแบบนี้ดีไหม ค่อย ๆ ตั้งใจรัก ผ่านทั้งปลายปากกาที่เขียนขึ้นด้วยมือ และฝีมือที่ทำอาหาร ทุกอย่างมันพอเข้าตาคุณกงได้บ้างไหม นั่นคือสิ่งที่ไนซ์คิดค่ะ
+            </div>
+            
+            <div class="paragraph">
+                ก็..แอบมีบ้างที่หึงพอรู้ว่าไม่ใช่คนเดียวที่จีบ แต่ไนซ์ก็จัดการตัวเองได้นะคะ ไม่พูดถึง ไม่ระราน ไม่สร้างปัญหา และทำพาร์ทของตัวเองให้ดี จุดนี้ก็คงต้องขอขอบคุณ กงน้อยของไนซ์ ที่ทำให้ไนซ์โฟกัสแต่กงจนไม่มีตาไปสนใจคู่แข่งเลย
+            </div>
+            
+            <div class="paragraph">
+                เว่อร์วังไปไหม แต่จริงนะ ชีวิตนี้ไนซ์ใช้ชีวิตมาแบบมีความสุขมากแล้วค่ะ แบบที่มนุษย์จะทำได้ ไม่ขาดตกบกพร่องอะไรในเรื่องความรักของตัวเอง ที่ผ่านมาไนซ์ให้ตัวเองมาโดยตลอด ไนซ์พูดเสมอ ว่าไนซ์รักและให้เกียรติตัวเองมาก ดังนั้น ไนซ์เลยมีมันล้นปรี่จนอยากให้คุณกงมารับมันไปด้วยค่ะ ไม่ผิดหวังนะ ถ้าได้ลอง ความสุขที่มีจากไนซ์ กงลองสัมผัสมันดูนะ
+            </div>
+            
+            <div class="paragraph">
+                แล้วก็..สารภาพด้วย ไนซ์ไม่เก่งเรื่องความรักเลยค่ะ นี่เป็นครั้งแรกในชีวิตที่ได้ลองจีบ ก่อนหน้านั้นมันก็ไม่ได้ดีเด่อะไรนัก จนคิดว่าตัวเองก็คงไม่มีดวง แต่พอได้สบตากับกงครั้งนึงตอนแรกพบคราแรก ยันตอนนี้ความคิดเปลี่ยนเลย ฟุ้งไปด้วยดอกไม้เชียว
+            </div>
+            
+            <div class="paragraph">
+                ..มีแต่น้ำเนอะ ที่ส่งมา มีอะไรอยากถามเยอะเลยค่ะ ไนซ์มาถูกทางแล้วใช่ไหม แล้วถ้าอยากขอคบ อยากขอเป็นคนคุย ตอนไหนถึงเรียกว่าถูกจังหวะคะ ตอนไหนไนซ์ถึงจะมั่นใจว่าตัวเองสมหวัง ไนซ์ไม่เข้าใจจุดนี้เลยค่ะ รู้แค่ว่า การเห็นกงมีความสุข มีรอยยิ้ม และน่ารักแบบนี้ไนซ์ก็เต็มอิ่ม ไม่ใช่เพราะรักไม่มากพอนะคะ แต่ไนซ์คิดว่าไนซ์ชอบและรักมากพอที่จะหวังดี เต็มไปด้วยความปราถนาที่จะให้กงมีความสุขมาก ๆ แบบมากเลย แต่ก็อยากรู้จักให้มากกว่านี้
+            </div>
+            
+            <div class="paragraph">
+                ไม่ว่าจะสมหวังหรือไม่สมหวัง ความรักและความเจ็บปวดมันเป็นของคู่กันเสมอค่ะ ไม่ว่าผลจะออกมายังไง ไนซ์ก็จะเป็นไนซ์คนเดิม ไนซ์ที่เป็นคุณหมอ ที่เป็นสาวช่างฝัน นักแต่งกลอนตัวยง นักถ่ายภาพทั้งวิวและแมว แต่สิ่งที่จะเพิ่มมาหลังจากนี้คือความรู้สึกของไนซ์ที่มีต่อกง ความทรงจำดี ๆ และไนซ์จะผลักดันกงซัพพอร์ตให้กงไปในทางที่ตัวเองอยากไป ดันจนสุดแขนของตัวเองจะไปถึงนะคะ
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="complimentary-close">ด้วยหมื่นประการพร ร้อยภาวนา หนึ่งใจรัก</div>
+            <div class="signature">จากไนซ์</div>
+        </div>
+    </div>
+
+</body>
+</html>
